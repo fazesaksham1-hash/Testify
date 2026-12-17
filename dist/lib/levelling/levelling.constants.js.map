@@ -1,0 +1,1 @@
+{"version":3,"sources":["../../../src/lib/levelling/levelling.constants.ts"],"sourcesContent":["export const LEVEL_PANEL_ID = \"levelling\";\n\nexport const LEVEL_TABS = [\"overview\", \"boosts\", \"rewards\", \"ignores\"] as const;\n"],"mappings":";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAO,MAAM,iBAAiB;AAEvB,MAAM,aAAa,CAAC,YAAY,UAAU,WAAW,SAAS;","names":[]}

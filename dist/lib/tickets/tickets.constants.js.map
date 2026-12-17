@@ -1,0 +1,1 @@
+{"version":3,"sources":["../../../src/lib/tickets/tickets.constants.ts"],"sourcesContent":["/** The panel's Create ticket button and every control inside a ticket. */\nexport const TICKET_ID = \"ticket\";\n"],"mappings":";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AACO,MAAM,YAAY;","names":[]}

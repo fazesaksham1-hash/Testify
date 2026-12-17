@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{fr as t}from"./vendor-BZu1uNgo.js";var n=e(t(),1);function r(){let[e,t]=(0,n.useState)(()=>!document.hidden);return(0,n.useEffect)(()=>{let e=()=>{t(!document.hidden)};return document.addEventListener(`visibilitychange`,e),()=>{document.removeEventListener(`visibilitychange`,e)}},[]),e}export{r as t};

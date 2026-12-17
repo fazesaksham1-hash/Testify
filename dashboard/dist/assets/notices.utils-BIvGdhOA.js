@@ -1,0 +1,1 @@
+var e={info:`notices.toneInfo`,problem:`notices.toneProblem`,fixed:`notices.toneFixed`},t={info:`muted`,problem:`warning`,fixed:`success`};function n(e,t){return new Set(e.slice(0,t).map(e=>e.id))}var r=6e4;function i(e){return Date.parse(e.updatedAt)-Date.parse(e.publishedAt)>r}export{i,e as n,n as r,t};

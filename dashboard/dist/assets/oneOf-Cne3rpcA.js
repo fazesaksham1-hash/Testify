@@ -1,0 +1,1 @@
+function e(e,t,n){return e.find(e=>e===t)??n}export{e as t};

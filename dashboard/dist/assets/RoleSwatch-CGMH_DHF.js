@@ -1,0 +1,1 @@
+import{dr as e}from"./vendor-BZu1uNgo.js";var t=e();function n({name:e,colour:n}){return(0,t.jsxs)(`span`,{className:`flex min-w-0 items-center gap-2`,children:[(0,t.jsx)(`span`,{"aria-hidden":`true`,className:`border-input size-2.5 shrink-0 rounded-full border`,style:n===null?void 0:{backgroundColor:n}}),(0,t.jsx)(`span`,{className:`truncate`,children:e})]})}export{n as t};

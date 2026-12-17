@@ -1,0 +1,1 @@
+import{rr as e}from"./vendor-BZu1uNgo.js";import{et as t}from"./usePageTitle-MLn1oNnM.js";import{n}from"./queries-DRpsaNca.js";function r(){return e({queryKey:n.site(),queryFn:()=>t.get(`/site`),staleTime:1/0})}export{r as t};

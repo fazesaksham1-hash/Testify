@@ -1,0 +1,1 @@
+import{nr as e,ur as t}from"./vendor-BZu1uNgo.js";function n(n,r,i=[]){let a=t(),o=()=>a.isMutating({mutationKey:n})===1;return e({mutationKey:n,mutationFn:r,onSuccess:e=>{o()&&a.setQueryData(n,e)},onSettled:()=>{if(o())for(let e of[n,...i])a.invalidateQueries({queryKey:e})}})}export{n as t};

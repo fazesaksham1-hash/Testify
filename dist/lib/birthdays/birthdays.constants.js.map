@@ -1,0 +1,1 @@
+{"version":3,"sources":["../../../src/lib/birthdays/birthdays.constants.ts"],"sourcesContent":["export const BIRTHDAY_COMMAND = \"birthday\";\n\nexport const BIRTHDAY_PANEL_ID = \"birthday\";\n"],"mappings":";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAO,MAAM,mBAAmB;AAEzB,MAAM,oBAAoB;","names":[]}

@@ -1,0 +1,1 @@
+{"version":3,"sources":["../../../src/lib/account/account.constants.ts"],"sourcesContent":["/** The custom-ID prefix the delete-my-data panel and its button handler share. */\nexport const ERASE_PANEL_ID = \"erase\";\n\nexport const ERASE_CONFIRM_FIELD = \"confirm\";\n"],"mappings":";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AACO,MAAM,iBAAiB;AAEvB,MAAM,sBAAsB;","names":[]}

@@ -1,0 +1,1 @@
+{"version":3,"sources":["../../../src/lib/infra/infra.types.ts"],"sourcesContent":["/** AES-256-GCM around one secret, keyed once by HKDF because the session secret is already key-length. */\nexport interface SecretBox {\n\tseal(plaintext: string): string;\n\topen(sealed: string): string | null;\n}\n"],"mappings":";;;;;;;;;;;;;;AAAA;AAAA;","names":[]}

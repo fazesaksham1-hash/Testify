@@ -1,0 +1,52 @@
+# Testify
+
+> Testify is a free, open-source Discord bot that does the jobs most servers add several bots for: moderation, an economy and casino, levelling, music, tickets, giveaways, games and community tools. Server admins set it up with commands in Discord, or on a web dashboard.
+
+Every command works two ways: as a slash command, such as `/ban`, and as a message with a prefix, such as `t?ban`.
+Both run the same code.
+
+You can add the copy of Testify that is already running, or host your own. Every feature is free, with no premium tier,
+and the code is yours to use, change and share under the [MIT licence](https://github.com/Kkkermit/Testify/blob/HEAD/LICENSE). Comparing it with MEE6, Dyno or
+Carl-bot? [The FAQ sets out the differences](https://github.com/Kkkermit/Testify/blob/HEAD/docs/faq.md#how-is-testify-different-from-mee6-dyno-or-carl-bot).
+
+At a glance:
+
+- Over 90 commands, with more than 150 subcommands
+- Written in TypeScript, on [discord.js](https://discord.js.org) v14 and Node.js 24
+- Data kept in MongoDB, where a free MongoDB Atlas database is enough
+- A web dashboard built with React, in eight languages
+- Runs with npm on Windows, macOS and Linux, or from a Docker image for amd64 and arm64
+
+## Docs
+
+- [Requirements](/docs/requirements.md): Node.js, MongoDB and the systems it is tested on.
+- [Quick start](/docs/quick-start.md): From a fresh clone to a running bot in a few commands.
+- [Full setup guide](/docs/setup.md): The Discord application, its token and intents, and inviting the bot.
+- [Configuration](/docs/configuration.md): Every environment variable, what it does and which ones are required.
+- [Switching features off](/docs/features.md): Run the bot without music, the casino or anything else you do not want.
+- [Make it your own](/docs/make-it-yours.md): Your links, who runs it and the default prefix, in one file beside .env, and how to keep a fork up to date.
+- [Docker](/docs/docker.md): The bot and its database with Docker Compose, and where else it can run.
+- [Analytics](/docs/analytics.md): Which commands run and how they end, counted inside the bot or by a collector you run, Railway included.
+- [The website and dashboard](/docs/dashboard.md): This site, the dashboard behind its sign-in, who can see what, and putting them on the internet.
+- [Scripts](/docs/scripts.md): Every npm script, from starting the bot to wiping its database.
+- [Commands](/docs/commands.md): Every command, its subcommands, prefix aliases and the permissions it needs.
+- [Slash and prefix](/docs/slash-and-prefix.md): How one command answers to both the slash and the prefix, and how commands are grouped.
+- [Guides](/docs/guides.md): Setting up each feature in a server, in the words /ask answers with.
+- [FAQ](/docs/faq.md): Short answers to the questions people ask most.
+- [Troubleshooting](/docs/troubleshooting.md): What to check when something does not work.
+- [Adding a command](/docs/adding-a-command.md): One file and defineCommand, then events, interactive panels and Components V2.
+- [The codebase](/docs/codebase.md): Where everything lives, how a command runs, and the naming and import rules.
+- [Testing and style](/docs/testing.md): Running the checks, writing tests that can fail, and the lint and format rules.
+- [Branches and CI](/docs/ci.md): Commits, branches, pull requests and the pipelines that check them.
+- [Contributing](/docs/contributing.md): How to propose a change, and what a pull request needs.
+- [Building the dashboard](/docs/dashboard-development.md): The dashboard’s layout and components, and how a new screen is built and checked.
+- [Security](/docs/security.md): Reporting a vulnerability, and what the bot does with sensitive data.
+- [One command, two surfaces](/docs/one-command-two-surfaces.md): How every command runs as both /ban and t?ban from one file.
+- [The negative number that minted money](/docs/a-negative-number-that-minted-money.md): A prefix command skipped a bound Discord enforces, and what now holds it everywhere.
+- [Switching off a whole feature](/docs/switching-features-off.md): One setting, one declaration, and the tests that keep the two in step.
+- [Testing on three operating systems](/docs/testing-on-three-operating-systems.md): Skipping instead of passing, fixture dates, and a path separator that broke Windows.
+
+## Optional
+
+- [Source code](https://github.com/Kkkermit/Testify): the repository, under the MIT licence
+- [Every page in one file](/llms-full.txt)

@@ -1,0 +1,1 @@
+function e(e,t){let n=new URLSearchParams({client_id:e,permissions:`1374821936374`,scope:`bot applications.commands`});return t!==void 0&&(n.set(`guild_id`,t),n.set(`disable_guild_select`,`true`)),`https://discord.com/oauth2/authorize?${n.toString()}`}export{e as t};

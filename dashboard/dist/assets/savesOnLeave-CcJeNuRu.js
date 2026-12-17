@@ -1,0 +1,1 @@
+function e(e){e.preventDefault()}function t(t){return{onBlur:e=>{e.currentTarget.contains(e.relatedTarget)||t()},onMouseDown:t=>{t.target instanceof Element&&t.target.closest(`button`)!==null&&e(t)}}}export{t as n,e as t};

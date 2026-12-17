@@ -1,0 +1,1 @@
+{"version":3,"sources":["../../../src/lib/autoResponders/autoResponders.constants.ts"],"sourcesContent":["export const AUTO_RESPONDER_COMMAND = \"auto-responder\";\n\nexport const AUTO_RESPONDER_PANEL_ID = \"autoresponder\";\n"],"mappings":";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAO,MAAM,yBAAyB;AAE/B,MAAM,0BAA0B;","names":[]}

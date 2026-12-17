@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{fr as t}from"./vendor-BZu1uNgo.js";var n=e(t(),1);function r(e){let[t,r]=(0,n.useState)(null),i=JSON.stringify(e);t!==null&&t.of!==i&&r(null);let a=t=>t!==null&&t.of===i?t.value:e;return[a(t),e=>{r(t=>{let n=a(t);return n===void 0?t:{of:i,value:e instanceof Function?e(n):e}})}]}export{r as t};

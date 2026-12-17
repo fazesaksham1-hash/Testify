@@ -1,0 +1,1 @@
+import{rr as e}from"./vendor-BZu1uNgo.js";import{et as t}from"./usePageTitle-MLn1oNnM.js";import{n}from"./queries-DRpsaNca.js";function r(r){return e({queryKey:n.guild(r??``).overview(),queryFn:()=>t.get(`/guilds/${r??``}/overview`),enabled:r!==null,staleTime:3e4})}export{r as t};

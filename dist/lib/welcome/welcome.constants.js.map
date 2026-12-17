@@ -1,0 +1,1 @@
+{"version":3,"sources":["../../../src/lib/welcome/welcome.constants.ts"],"sourcesContent":["export const WELCOME_PANEL_ID = \"welcome\";\n\n/** The panel behind `/welcome goodbye`. */\nexport const GOODBYE_PANEL_ID = \"goodbye\";\n"],"mappings":";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAO,MAAM,mBAAmB;AAGzB,MAAM,mBAAmB;","names":[]}

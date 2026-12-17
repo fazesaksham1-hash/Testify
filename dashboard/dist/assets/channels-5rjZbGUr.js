@@ -1,0 +1,1 @@
+function e(e,t,n,r=`sentence`){let i=e.find(e=>e.id===t);if(i!==void 0&&i.name!==null)return`#${i.name}`;let a=r===`title`;return n(i===void 0?a?`common.deletedChannelTitle`:`common.deletedChannel`:a?`common.hiddenChannelTitle`:`common.hiddenChannel`)}function t(e){return e.filter(e=>e.name!==null)}export{t as n,e as t};
