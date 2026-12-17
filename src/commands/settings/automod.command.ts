@@ -1,10 +1,20 @@
 import { PermissionFlagsBits } from "discord.js";
 import { defineCommand, inGuild } from "@core/command";
 import { UserFacingError } from "@core/errors";
+import { isPremiumActive } from "@database/models/Premium";
 import { embed, reply, successEmbed } from "@lib/discord";
 import { truncate } from "@lib/format";
 import { changeRule, createAutomodRule, listAutomodRules } from "@lib/moderation";
 import { AUTOMOD_LIMITS } from "@testify/shared";
+
+async function assertPremium(guildId: string): Promise<void> {
+	const active = await isPremiumActive(guildId);
+	if (!active) {
+		throw new UserFacingError(
+			"👑 **Velox Premium Required!**\n**AutoMod Rules** are only available for Premium servers. Run `/premium` to upgrade!",
+		);
+	}
+}
 
 export default defineCommand({
 	name: "automod",
@@ -20,6 +30,7 @@ export default defineCommand({
 			description: "Block profanity, sexual content and slurs.",
 			async run(interaction) {
 				const guild = inGuild(interaction);
+				await assertPremium(guild.id);
 				await interaction.deferReply();
 
 				const rule = await createAutomodRule(
@@ -35,6 +46,7 @@ export default defineCommand({
 			description: "Block spam messages.",
 			async run(interaction) {
 				const guild = inGuild(interaction);
+				await assertPremium(guild.id);
 				await interaction.deferReply();
 
 				const rule = await createAutomodRule(guild, { preset: "spam" }, `Created by ${interaction.user.username}`);
@@ -56,6 +68,7 @@ export default defineCommand({
 			],
 			async run(interaction) {
 				const guild = inGuild(interaction);
+				await assertPremium(guild.id);
 				await interaction.deferReply();
 
 				const limit = interaction.options.getInteger("limit", true);
@@ -74,6 +87,7 @@ export default defineCommand({
 			options: [{ name: "word", description: "The word or phrase to block.", type: "string", required: true }],
 			async run(interaction) {
 				const guild = inGuild(interaction);
+				await assertPremium(guild.id);
 				await interaction.deferReply();
 
 				const word = interaction.options.getString("word", true).trim();
@@ -93,6 +107,7 @@ export default defineCommand({
 			description: "List the AutoMod rules in this server.",
 			async run(interaction, client) {
 				const guild = inGuild(interaction);
+				await assertPremium(guild.id);
 				const rules = await listAutomodRules(guild, client.user?.id ?? "");
 
 				await reply(interaction, {
@@ -122,6 +137,7 @@ export default defineCommand({
 			],
 			async run(interaction, client) {
 				const guild = inGuild(interaction);
+				await assertPremium(guild.id);
 				const ruleId = interaction.options.getString("rule-id", true).trim();
 
 				const rule = await guild.autoModerationRules.fetch(ruleId).catch(() => null);
