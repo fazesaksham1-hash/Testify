@@ -1,5 +1,6 @@
 import { defineCommand, inGuild } from "@core/command";
 import { UserFacingError } from "@core/errors";
+import { isPremiumActive } from "@database/models/Premium";
 import { getLevelSettings, getRank, getUserLevel } from "@database/repositories/levelRepository";
 import { renderRankCard } from "@lib/canvas";
 import { reply } from "@lib/discord";
@@ -15,6 +16,13 @@ export default defineCommand({
 
 	async run(interaction) {
 		const guild = inGuild(interaction);
+		const active = await isPremiumActive(guild.id);
+		if (!active) {
+			throw new UserFacingError(
+				"👑 **Velox Premium Required!**\nRank cards and the **Levelling System** are only available for Premium servers. Run `/premium` to upgrade!",
+			);
+		}
+
 		const target = interaction.options.getUser("user") ?? interaction.user;
 
 		const record = await getUserLevel(guild.id, target.id);
