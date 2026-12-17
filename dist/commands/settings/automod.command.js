@@ -24,10 +24,19 @@ module.exports = __toCommonJS(automod_command_exports);
 var import_discord = require("discord.js");
 var import_command = require("../../core/command.js");
 var import_errors = require("../../core/errors.js");
+var import_Premium = require("../../database/models/Premium.js");
 var import_discord2 = require("../../lib/discord/index.js");
 var import_format = require("../../lib/format/index.js");
 var import_moderation = require("../../lib/moderation/index.js");
 var import_shared = require("@testify/shared");
+async function assertPremium(guildId) {
+  const active = await (0, import_Premium.isPremiumActive)(guildId);
+  if (!active) {
+    throw new import_errors.UserFacingError(
+      "\u{1F451} **Velox Premium Required!**\n**AutoMod Rules** are only available for Premium servers. Run `/premium` to upgrade!"
+    );
+  }
+}
 var automod_command_default = (0, import_command.defineCommand)({
   name: "automod",
   description: "Creates Discord AutoMod rules.",
@@ -42,6 +51,7 @@ var automod_command_default = (0, import_command.defineCommand)({
       description: "Block profanity, sexual content and slurs.",
       async run(interaction) {
         const guild = (0, import_command.inGuild)(interaction);
+        await assertPremium(guild.id);
         await interaction.deferReply();
         const rule = await (0, import_moderation.createAutomodRule)(
           guild,
@@ -56,6 +66,7 @@ var automod_command_default = (0, import_command.defineCommand)({
       description: "Block spam messages.",
       async run(interaction) {
         const guild = (0, import_command.inGuild)(interaction);
+        await assertPremium(guild.id);
         await interaction.deferReply();
         const rule = await (0, import_moderation.createAutomodRule)(guild, { preset: "spam" }, `Created by ${interaction.user.username}`);
         await (0, import_discord2.reply)(interaction, { embeds: [(0, import_discord2.successEmbed)(`AutoMod rule **${rule.name}** created.`)] });
@@ -76,6 +87,7 @@ var automod_command_default = (0, import_command.defineCommand)({
       ],
       async run(interaction) {
         const guild = (0, import_command.inGuild)(interaction);
+        await assertPremium(guild.id);
         await interaction.deferReply();
         const limit = interaction.options.getInteger("limit", true);
         const rule = await (0, import_moderation.createAutomodRule)(
@@ -92,6 +104,7 @@ var automod_command_default = (0, import_command.defineCommand)({
       options: [{ name: "word", description: "The word or phrase to block.", type: "string", required: true }],
       async run(interaction) {
         const guild = (0, import_command.inGuild)(interaction);
+        await assertPremium(guild.id);
         await interaction.deferReply();
         const word = interaction.options.getString("word", true).trim();
         if (word === "") throw new import_errors.UserFacingError("Give a word or phrase to block.");
@@ -108,6 +121,7 @@ var automod_command_default = (0, import_command.defineCommand)({
       description: "List the AutoMod rules in this server.",
       async run(interaction, client) {
         const guild = (0, import_command.inGuild)(interaction);
+        await assertPremium(guild.id);
         const rules = await (0, import_moderation.listAutomodRules)(guild, client.user?.id ?? "");
         await (0, import_discord2.reply)(interaction, {
           embeds: [
@@ -134,6 +148,7 @@ var automod_command_default = (0, import_command.defineCommand)({
       ],
       async run(interaction, client) {
         const guild = (0, import_command.inGuild)(interaction);
+        await assertPremium(guild.id);
         const ruleId = interaction.options.getString("rule-id", true).trim();
         const rule = await guild.autoModerationRules.fetch(ruleId).catch(() => null);
         if (!rule) throw new import_errors.UserFacingError("No AutoMod rule with that id exists here.");
