@@ -13,9 +13,11 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: |
-          sed -i '/dist/d' .gitignore
+          rm -rf node_modules
+          npm ci --omit=dev --ignore-scripts --workspace @testify/shared --include-workspace-root
+          sed -i '/dist/d;/node_modules/d' .gitignore
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add -f dist shared/dist dashboard/dist .gitignore
-          git commit -m "build artifacts" || exit 0
+          git add -f dist shared/dist dashboard/dist node_modules .gitignore
+          git commit -m "build artifacts and prod deps" || exit 0
           git push
