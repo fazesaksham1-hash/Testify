@@ -13,9 +13,14 @@ export function SidebarLink({ item, expanded = false }: { item: NavItem; expande
 	const { to, labelKey, icon: Icon, hintKey, exact = true, badge } = item;
 	const label = t(labelKey);
 
-	// Check if this feature requires a subscription (Audit Logs or Leveling)
+		// Check if this feature requires a subscription (Audit Logs, Leveling, Anti-Raid, AutoMod)
 	const lowerPath = `${to} ${labelKey}`.toLowerCase();
-	const isPremiumLocked = lowerPath.includes("audit") || lowerPath.includes("level");
+	const isPremiumLocked =
+		lowerPath.includes("audit") ||
+		lowerPath.includes("level") ||
+		lowerPath.includes("raid") ||
+		lowerPath.includes("automod");
+
 
 	return (
 		<Tooltip label={hintKey === undefined ? label : t(hintKey)} placement="right">
