@@ -24,12 +24,22 @@ module.exports = __toCommonJS(levellingSystem_command_exports);
 var import_discord = require("discord.js");
 var import_command = require("../../core/command.js");
 var import_errors = require("../../core/errors.js");
+var import_Premium = require("../../database/models/Premium.js");
 var import_levelRepository = require("../../database/repositories/levelRepository.js");
 var import_discord2 = require("../../lib/discord/index.js");
 var import_levelling = require("../../lib/levelling/index.js");
 var import_settings = require("../../lib/settings/index.js");
+async function assertPremium(guildId) {
+  const active = await (0, import_Premium.isPremiumActive)(guildId);
+  if (!active) {
+    throw new import_errors.UserFacingError(
+      "\u{1F451} **Velox Premium Required!**\nThe **Levelling System** is only available for Premium servers. Run `/premium` to upgrade!"
+    );
+  }
+}
 async function openPanel(interaction, tab) {
   const guild = (0, import_command.inGuild)(interaction);
+  await assertPremium(guild.id);
   const config = (0, import_levelling.normaliseSettings)(await (0, import_levelRepository.getLevelSettings)(guild.id));
   await (0, import_discord2.reply)(interaction, (0, import_levelling.levelPanel)({ tab, config }, interaction.user.id));
 }
@@ -84,6 +94,7 @@ var levellingSystem_command_default = (0, import_settings.recordsSettings)(
         description: "Remove the levelling configuration. Earned XP is kept.",
         async run(interaction) {
           const guild = (0, import_command.inGuild)(interaction);
+          await assertPremium(guild.id);
           const removed = await (0, import_levelRepository.deleteLevelSettings)(guild.id);
           if (!removed) throw new import_errors.UserFacingError("Levelling is not configured here.");
           await (0, import_discord2.reply)(interaction, {
