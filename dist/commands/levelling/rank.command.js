@@ -23,6 +23,7 @@ __export(rank_command_exports, {
 module.exports = __toCommonJS(rank_command_exports);
 var import_command = require("../../core/command.js");
 var import_errors = require("../../core/errors.js");
+var import_Premium = require("../../database/models/Premium.js");
 var import_levelRepository = require("../../database/repositories/levelRepository.js");
 var import_canvas = require("../../lib/canvas/index.js");
 var import_discord = require("../../lib/discord/index.js");
@@ -36,6 +37,12 @@ var rank_command_default = (0, import_command.defineCommand)({
   options: [{ name: "user", description: "Whose rank to check. Defaults to you.", type: "user" }],
   async run(interaction) {
     const guild = (0, import_command.inGuild)(interaction);
+    const active = await (0, import_Premium.isPremiumActive)(guild.id);
+    if (!active) {
+      throw new import_errors.UserFacingError(
+        "\u{1F451} **Velox Premium Required!**\nRank cards and the **Levelling System** are only available for Premium servers. Run `/premium` to upgrade!"
+      );
+    }
     const target = interaction.options.getUser("user") ?? interaction.user;
     const record = await (0, import_levelRepository.getUserLevel)(guild.id, target.id);
     if (!record) throw new import_errors.UserFacingError(`${target.username} has not earned any XP here yet.`);
