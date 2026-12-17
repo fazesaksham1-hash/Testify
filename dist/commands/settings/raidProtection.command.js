@@ -23,6 +23,8 @@ __export(raidProtection_command_exports, {
 module.exports = __toCommonJS(raidProtection_command_exports);
 var import_discord = require("discord.js");
 var import_command = require("../../core/command.js");
+var import_errors = require("../../core/errors.js");
+var import_Premium = require("../../database/models/Premium.js");
 var import_discord2 = require("../../lib/discord/index.js");
 var import_raid = require("../../lib/raid/index.js");
 var raidProtection_command_default = (0, import_command.defineCommand)({
@@ -34,7 +36,14 @@ var raidProtection_command_default = (0, import_command.defineCommand)({
   guildOnly: true,
   permissions: [import_discord.PermissionFlagsBits.ManageGuild, import_discord.PermissionFlagsBits.ModerateMembers],
   async run(interaction) {
-    await (0, import_discord2.reply)(interaction, (0, import_raid.raidPanel)(await (0, import_raid.readRaidOverview)((0, import_command.inGuild)(interaction)), interaction.user.id));
+    const guild = (0, import_command.inGuild)(interaction);
+    const active = await (0, import_Premium.isPremiumActive)(guild.id);
+    if (!active) {
+      throw new import_errors.UserFacingError(
+        "\u{1F451} **Velox Premium Required!**\n**Anti-Raid Protection** is only available for Premium servers. Run `/premium` to upgrade!"
+      );
+    }
+    await (0, import_discord2.reply)(interaction, (0, import_raid.raidPanel)(await (0, import_raid.readRaidOverview)(guild), interaction.user.id));
   }
 });
 //# sourceMappingURL=raidProtection.command.js.map
