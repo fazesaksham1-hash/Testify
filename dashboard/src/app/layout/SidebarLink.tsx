@@ -1,3 +1,4 @@
+import { Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { NavLink } from "react-router";
 import { InboxBadge } from "@/app/layout/InboxBadge";
@@ -11,6 +12,10 @@ export function SidebarLink({ item, expanded = false }: { item: NavItem; expande
 	const { t } = useTranslation();
 	const { to, labelKey, icon: Icon, hintKey, exact = true, badge } = item;
 	const label = t(labelKey);
+
+	// Check if this feature requires a subscription (Audit Logs or Leveling)
+	const lowerPath = `${to} ${labelKey}`.toLowerCase();
+	const isPremiumLocked = lowerPath.includes("audit") || lowerPath.includes("level");
 
 	return (
 		<Tooltip label={hintKey === undefined ? label : t(hintKey)} placement="right">
@@ -39,6 +44,22 @@ export function SidebarLink({ item, expanded = false }: { item: NavItem; expande
 							<Icon size={18} />
 						</span>
 						<span className={expanded ? "truncate" : "sr-only truncate lg:not-sr-only"}>{label}</span>
+						{isPremiumLocked && (
+							<span
+								title="Velox Premium Required"
+								className={cn(
+									"ml-auto inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-bold",
+									expanded ? "inline-flex" : "hidden lg:inline-flex",
+								)}
+								style={{
+									color: "#FFD700",
+									backgroundColor: "rgba(255, 215, 0, 0.15)",
+									border: "1px solid rgba(255, 215, 0, 0.5)",
+								}}
+							>
+								<Lock size={11} color="#FFD700" strokeWidth={2.5} />
+							</span>
+						)}
 						{badge !== undefined && <InboxBadge guildId={badge.guildId} expanded={expanded} />}
 					</>
 				)}
