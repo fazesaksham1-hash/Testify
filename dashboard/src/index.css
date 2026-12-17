@@ -586,3 +586,10 @@
 		display: revert-layer;
 	}
 }
+/* Default Crimson Red Theme for Velox Dashboard */
+:root:not([data-accent]) {
+	--color-primary: light-dark(#be123c, #dc1546);
+	--color-accent: light-dark(#9f1239, #fda4af);
+	--color-accent-wash: light-dark(#faedf0, #41232a);
+	--color-ring: light-dark(#be123c, #fda4af);
+}
