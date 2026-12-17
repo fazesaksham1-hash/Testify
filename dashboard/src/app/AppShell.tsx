@@ -88,6 +88,49 @@ export function AppShell(): React.JSX.Element {
 					inert={menuOpen}
 					className="mx-auto flex w-full max-w-[1100px] min-w-0 flex-1 flex-col gap-6 p-4 sm:p-6"
 				>
+					{/* Top Golden Subscription Banner */}
+					<div
+						style={{
+							background: "linear-gradient(135deg, #2b2100 0%, #171200 100%)",
+							border: "1px solid #FFD700",
+							borderRadius: "12px",
+							padding: "14px 18px",
+							display: "flex",
+							flexWrap: "wrap",
+							gap: "12px",
+							justifyContent: "space-between",
+							alignItems: "center",
+							boxShadow: "0 0 18px rgba(255, 215, 0, 0.2)",
+						}}
+					>
+						<div>
+							<div style={{ color: "#FFD700", fontWeight: 700, fontSize: "16px", display: "flex", alignItems: "center", gap: "6px" }}>
+								<span>👑 Velox Premium Subscription</span>
+							</div>
+							<p style={{ color: "#e5e7eb", margin: "4px 0 0", fontSize: "13px" }}>
+								Unlock <strong style={{ color: "#FFD700" }}>🔒 Audit Logs</strong> &{" "}
+								<strong style={{ color: "#FFD700" }}>🔒 Leveling</strong> for your Discord server!
+							</p>
+						</div>
+						<a
+							href="https://discord.gg"
+							target="_blank"
+							rel="noreferrer"
+							style={{
+								background: "linear-gradient(90deg, #FFD700, #FFA500)",
+								color: "#000000",
+								fontWeight: 700,
+								fontSize: "13px",
+								padding: "9px 16px",
+								borderRadius: "8px",
+								textDecoration: "none",
+								whiteSpace: "nowrap",
+							}}
+						>
+							Buy Premium (₹49/mo)
+						</a>
+					</div>
+
 					<NoticeBanner />
 					<Outlet />
 				</main>
