@@ -23,6 +23,8 @@ __export(auditLogging_command_exports, {
 module.exports = __toCommonJS(auditLogging_command_exports);
 var import_discord = require("discord.js");
 var import_command = require("../../core/command.js");
+var import_errors = require("../../core/errors.js");
+var import_Premium = require("../../database/models/Premium.js");
 var import_auditLogRepository = require("../../database/repositories/auditLogRepository.js");
 var import_bot = require("../../lib/bot/index.js");
 var import_discord2 = require("../../lib/discord/index.js");
@@ -38,6 +40,12 @@ var auditLogging_command_default = (0, import_command.defineCommand)({
   botPermissions: [import_discord.PermissionFlagsBits.SendMessages, import_discord.PermissionFlagsBits.EmbedLinks],
   async run(interaction, client) {
     const guild = (0, import_command.inGuild)(interaction);
+    const active = await (0, import_Premium.isPremiumActive)(guild.id);
+    if (!active) {
+      throw new import_errors.UserFacingError(
+        "\u{1F451} **Velox Premium Required!**\n**Audit Logs** are only available for Premium servers. Run `/premium` to upgrade!"
+      );
+    }
     const config = await (0, import_auditLogRepository.getAuditLogConfig)(guild.id);
     await (0, import_discord2.reply)(
       interaction,
