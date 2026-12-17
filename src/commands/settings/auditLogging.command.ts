@@ -1,5 +1,7 @@
 import { PermissionFlagsBits } from "discord.js";
 import { defineCommand, inGuild } from "@core/command";
+import { UserFacingError } from "@core/errors";
+import { isPremiumActive } from "@database/models/Premium";
 import { getAuditLogConfig } from "@database/repositories/auditLogRepository";
 import { dashboardHint } from "@lib/bot";
 import { reply } from "@lib/discord";
@@ -17,6 +19,13 @@ export default defineCommand({
 
 	async run(interaction, client) {
 		const guild = inGuild(interaction);
+		const active = await isPremiumActive(guild.id);
+		if (!active) {
+			throw new UserFacingError(
+				"👑 **Velox Premium Required!**\n**Audit Logs** are only available for Premium servers. Run `/premium` to upgrade!",
+			);
+		}
+
 		const config = await getAuditLogConfig(guild.id);
 
 		await reply(
@@ -32,3 +41,4 @@ export default defineCommand({
 		);
 	},
 });
+
