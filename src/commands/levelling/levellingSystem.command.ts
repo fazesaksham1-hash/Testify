@@ -1,13 +1,24 @@
 import { PermissionFlagsBits } from "discord.js";
 import { type CommandInput, defineCommand, inGuild } from "@core/command";
 import { UserFacingError } from "@core/errors";
+import { isPremiumActive } from "@database/models/Premium";
 import { deleteLevelSettings, getLevelSettings } from "@database/repositories/levelRepository";
 import { reply, successEmbed } from "@lib/discord";
 import { levelPanel, type LevelTab, normaliseSettings } from "@lib/levelling";
 import { recordsSettings } from "@lib/settings";
 
+async function assertPremium(guildId: string): Promise<void> {
+	const active = await isPremiumActive(guildId);
+	if (!active) {
+		throw new UserFacingError(
+			"👑 **Velox Premium Required!**\nThe **Levelling System** is only available for Premium servers. Run `/premium` to upgrade!",
+		);
+	}
+}
+
 async function openPanel(interaction: CommandInput, tab: LevelTab): Promise<void> {
 	const guild = inGuild(interaction);
+	await assertPremium(guild.id);
 	const config = normaliseSettings(await getLevelSettings(guild.id));
 
 	await reply(interaction, levelPanel({ tab, config }, interaction.user.id));
@@ -64,6 +75,7 @@ export default recordsSettings(
 				description: "Remove the levelling configuration. Earned XP is kept.",
 				async run(interaction) {
 					const guild = inGuild(interaction);
+					await assertPremium(guild.id);
 					const removed = await deleteLevelSettings(guild.id);
 					if (!removed) throw new UserFacingError("Levelling is not configured here.");
 
