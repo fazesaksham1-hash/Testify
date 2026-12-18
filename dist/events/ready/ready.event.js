@@ -37,15 +37,36 @@ var ready_event_default = (0, import_event.defineEvent)({
     client.timers.every("presence", import_constants.INTERVALS.presenceRotationMs, () => rotatePresence(client, ready));
   }
 });
+let statusIndex = 0;
 function rotatePresence(client, ready) {
   const members = ready.guilds.cache.reduce((total, guild) => total + guild.memberCount, 0);
   const activities = [
-    { type: import_discord.ActivityType.Watching, name: `${client.commands.size} commands` },
-    { type: import_discord.ActivityType.Watching, name: `${ready.guilds.cache.size} servers` },
-    { type: import_discord.ActivityType.Watching, name: `${members} members` },
-    { type: import_discord.ActivityType.Listening, name: "/help" }
+    {
+      type: import_discord.ActivityType.Streaming,
+      name: "\u{1F451} /premium \u2022 \u20B949/mo",
+      url: "https://twitch.tv"
+    },
+    {
+      type: import_discord.ActivityType.Listening,
+      name: `\u26A1 /help \u2022 ${client.commands.size}+ Commands`
+    },
+    {
+      type: import_discord.ActivityType.Watching,
+      name: `\u{1F6E1}\uFE0F ${ready.guilds.cache.size} Servers & ${members} Members`
+    },
+    {
+      type: import_discord.ActivityType.Playing,
+      name: "\u{1F310} Velox Web Dashboard"
+    }
   ];
-  const activity = activities[Math.floor(Math.random() * activities.length)];
-  if (activity) ready.user.setPresence({ activities: [{ name: activity.name, type: activity.type }] });
+  const activity = activities[statusIndex % activities.length];
+  statusIndex += 1;
+  if (activity) {
+    ready.user.setPresence({
+      activities: [
+        "url" in activity ? { name: activity.name, type: activity.type, url: activity.url } : { name: activity.name, type: activity.type }
+      ]
+    });
+  }
 }
 //# sourceMappingURL=ready.event.js.map
