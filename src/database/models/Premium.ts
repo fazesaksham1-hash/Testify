@@ -4,6 +4,7 @@ const premiumSchema = new Schema({
 	targetId: { type: String, required: true, unique: true }, // Server (Guild) ID ya User ID
 	expiresAt: { type: Date, required: true },
 	planName: { type: String, default: "Velox Premium" },
+	reminded: { type: Boolean, default: false },
 });
 
 export const PremiumModel = model("Premium", premiumSchema);
