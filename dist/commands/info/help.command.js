@@ -27,6 +27,14 @@ var import_errors = require("../../core/errors.js");
 var import_prefixRepository = require("../../database/repositories/prefixRepository.js");
 var import_discord = require("../../lib/discord/index.js");
 var import_info = require("../../lib/info/index.js");
+const PREMIUM_COMMANDS = /* @__PURE__ */ new Set([
+  "audit-logging",
+  "levelling",
+  "rank",
+  "raid-protection",
+  "anti-raid",
+  "automod"
+]);
 var help_command_default = (0, import_command.defineCommand)({
   name: "help",
   description: "Everything the bot can do, category by category.",
@@ -42,7 +50,11 @@ var help_command_default = (0, import_command.defineCommand)({
       const alias = client.aliases.get(query)?.split(" ")[0];
       const command = client.commands.get(query) ?? client.commands.get(alias ?? "");
       if (command) {
-        await (0, import_discord.reply)(interaction, { embeds: [(0, import_info.commandPage)(command, surface, prefix)] });
+        const pageEmbed = (0, import_info.commandPage)(command, surface, prefix);
+        if (PREMIUM_COMMANDS.has(command.name)) {
+          pageEmbed.setTitle(`\u{1F451} [PREMIUM] /${command.name}`);
+        }
+        await (0, import_discord.reply)(interaction, { embeds: [pageEmbed] });
         return;
       }
       const category = (0, import_info.resolveCategory)(query);
@@ -59,15 +71,25 @@ var help_command_default = (0, import_command.defineCommand)({
       }
       throw new import_errors.UserFacingError(`Nothing matches \`${query}\`. Run \`/help\` on its own to browse everything.`);
     }
+    const homeEmbed = (0, import_info.helpHome)(client, surface, prefix);
+    homeEmbed.addFields({
+      name: "\u{1F451} Velox Premium Features",
+      value: "\u2022 **`/audit-logging`** \u2014 Server activity & mod logs\n\u2022 **`/levelling` & `/rank`** \u2014 XP system & rank cards\n\u2022 **`/anti-raid` & `/automod`** \u2014 Raid & spam protection\n\u{1F449} Run **`/premium`** to unlock for **\u20B949/mo**!"
+    });
     await (0, import_discord.reply)(interaction, {
-      embeds: [(0, import_info.helpHome)(client, surface, prefix)],
+      embeds: [homeEmbed],
       components: [(0, import_info.categoryMenu)(client, surface, null, interaction.user.id), (0, import_info.helpLinks)()]
     });
   },
   async autocomplete(interaction, client) {
     const query = interaction.options.getFocused().toLowerCase();
     const names = [...client.commands.keys()].filter((name) => name.includes(query)).slice(0, 25);
-    await interaction.respond(names.map((name) => ({ name, value: name })));
+    await interaction.respond(
+      names.map((name) => ({
+        name: PREMIUM_COMMANDS.has(name) ? `\u{1F451} ${name} [PREMIUM]` : name,
+        value: name
+      }))
+    );
   }
 });
 //# sourceMappingURL=help.command.js.map
