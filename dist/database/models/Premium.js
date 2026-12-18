@@ -27,7 +27,8 @@ const premiumSchema = new import_mongoose.Schema({
   targetId: { type: String, required: true, unique: true },
   // Server (Guild) ID ya User ID
   expiresAt: { type: Date, required: true },
-  planName: { type: String, default: "Velox Premium" }
+  planName: { type: String, default: "Velox Premium" },
+  reminded: { type: Boolean, default: false }
 });
 const PremiumModel = (0, import_mongoose.model)("Premium", premiumSchema);
 async function isPremiumActive(targetId) {
