@@ -586,10 +586,24 @@
 		display: revert-layer;
 	}
 }
-/* Default Crimson Red Theme for Velox Dashboard */
-:root:not([data-accent]) {
-	--color-primary: light-dark(#be123c, #dc1546);
-	--color-accent: light-dark(#9f1239, #fda4af);
-	--color-accent-wash: light-dark(#faedf0, #41232a);
-	--color-ring: light-dark(#be123c, #fda4af);
+/* Default Crimson Red & Gold 3D Glow Theme for Velox Dashboard */
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"] {
+	--color-primary: light-dark(#be123c, #dc1546) !important;
+	--color-accent: light-dark(#9f1239, #fda4af) !important;
+	--color-accent-wash: light-dark(#faedf0, #41232a) !important;
+	--color-ring: light-dark(#be123c, #fda4af) !important;
+}
+
+/* Luxury 3D Crimson & Gold Glow on Cards & Buttons */
+.bg-card {
+	border: 1px solid rgba(220, 21, 70, 0.35) !important;
+	box-shadow: 0 4px 20px rgba(220, 21, 70, 0.12) !important;
+	transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.bg-card:hover {
+	border-color: rgba(255, 215, 0, 0.55) !important;
+	box-shadow: 0 6px 24px rgba(255, 215, 0, 0.16) !important;
 }
