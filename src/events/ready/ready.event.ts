@@ -18,16 +18,41 @@ export default defineEvent({
 	},
 });
 
+let statusIndex = 0;
+
 function rotatePresence(client: TestifyClient, ready: Client<true>): void {
 	const members = ready.guilds.cache.reduce((total, guild) => total + guild.memberCount, 0);
 
 	const activities = [
-		{ type: ActivityType.Watching, name: `${client.commands.size} commands` },
-		{ type: ActivityType.Watching, name: `${ready.guilds.cache.size} servers` },
-		{ type: ActivityType.Watching, name: `${members} members` },
-		{ type: ActivityType.Listening, name: "/help" },
+		{
+			type: ActivityType.Streaming,
+			name: "👑 /premium • ₹49/mo",
+			url: "https://twitch.tv",
+		},
+		{
+			type: ActivityType.Listening,
+			name: `⚡ /help • ${client.commands.size}+ Commands`,
+		},
+		{
+			type: ActivityType.Watching,
+			name: `🛡️ ${ready.guilds.cache.size} Servers & ${members} Members`,
+		},
+		{
+			type: ActivityType.Playing,
+			name: "🌐 Velox Web Dashboard",
+		},
 	] as const;
 
-	const activity = activities[Math.floor(Math.random() * activities.length)];
-	if (activity) ready.user.setPresence({ activities: [{ name: activity.name, type: activity.type }] });
+	const activity = activities[statusIndex % activities.length];
+	statusIndex += 1;
+
+	if (activity) {
+		ready.user.setPresence({
+			activities: [
+				"url" in activity
+					? { name: activity.name, type: activity.type, url: activity.url }
+					: { name: activity.name, type: activity.type },
+			],
+		});
+	}
 }
