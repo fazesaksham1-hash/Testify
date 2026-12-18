@@ -14,6 +14,15 @@ import {
 	resolveCategory,
 } from "@lib/info";
 
+const PREMIUM_COMMANDS = new Set([
+	"audit-logging",
+	"levelling",
+	"rank",
+	"raid-protection",
+	"anti-raid",
+	"automod",
+]);
+
 export default defineCommand({
 	name: "help",
 	description: "Everything the bot can do, category by category.",
@@ -32,7 +41,11 @@ export default defineCommand({
 			const command = client.commands.get(query) ?? client.commands.get(alias ?? "");
 
 			if (command) {
-				await reply(interaction, { embeds: [commandPage(command, surface, prefix)] });
+				const pageEmbed = commandPage(command, surface, prefix);
+				if (PREMIUM_COMMANDS.has(command.name)) {
+					pageEmbed.setTitle(`👑 [PREMIUM] /${command.name}`);
+				}
+				await reply(interaction, { embeds: [pageEmbed] });
 				return;
 			}
 
@@ -53,8 +66,18 @@ export default defineCommand({
 			throw new UserFacingError(`Nothing matches \`${query}\`. Run \`/help\` on its own to browse everything.`);
 		}
 
+		const homeEmbed = helpHome(client, surface, prefix);
+		homeEmbed.addFields({
+			name: "👑 Velox Premium Features",
+			value:
+				"• **`/audit-logging`** — Server activity & mod logs\n" +
+				"• **`/levelling` & `/rank`** — XP system & rank cards\n" +
+				"• **`/anti-raid` & `/automod`** — Raid & spam protection\n" +
+				"👉 Run **`/premium`** to unlock for **₹49/mo**!",
+		});
+
 		await reply(interaction, {
-			embeds: [helpHome(client, surface, prefix)],
+			embeds: [homeEmbed],
 			components: [categoryMenu(client, surface, null, interaction.user.id), helpLinks()],
 		});
 	},
@@ -62,6 +85,11 @@ export default defineCommand({
 	async autocomplete(interaction, client) {
 		const query = interaction.options.getFocused().toLowerCase();
 		const names = [...client.commands.keys()].filter((name) => name.includes(query)).slice(0, 25);
-		await interaction.respond(names.map((name) => ({ name, value: name })));
+		await interaction.respond(
+			names.map((name) => ({
+				name: PREMIUM_COMMANDS.has(name) ? `👑 ${name} [PREMIUM]` : name,
+				value: name,
+			})),
+		);
 	},
 });
