@@ -26,15 +26,23 @@ var import_constants = require("../../config/constants.js");
 var import_instance = require("../../config/instance.js");
 var import_event = require("../../core/event.js");
 var import_loader = require("../../core/loader.js");
-var import_bot = require("../../lib/bot/index.js");
+var import_Premium = require("../../database/models/Premium.js");
+var import_discord2 = require("../../lib/discord/index.js");
+var import_format = require("../../lib/format/index.js");
+const TWELVE_HOURS_MS = 12 * 60 * 60 * 1e3;
+const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1e3;
 var ready_event_default = (0, import_event.defineEvent)({
   name: import_discord.Events.ClientReady,
   once: true,
   run(client, ready) {
-    (0, import_bot.printBanner)(client, ready, (0, import_instance.instanceConfig)().defaultPrefix, (0, import_loader.publishScope)(client), client.loaded);
+    (0, import_discord2.printBanner)(client, ready, (0, import_instance.instanceConfig)().defaultPrefix, (0, import_loader.publishScope)(client), client.loaded);
     ready.user.setStatus("online");
     rotatePresence(client, ready);
     client.timers.every("presence", import_constants.INTERVALS.presenceRotationMs, () => rotatePresence(client, ready));
+    void checkExpiringSubscriptions(ready);
+    client.timers.every("premium-expiry-check", TWELVE_HOURS_MS, () => {
+      void checkExpiringSubscriptions(ready);
+    });
   }
 });
 let statusIndex = 0;
@@ -67,6 +75,40 @@ function rotatePresence(client, ready) {
         "url" in activity ? { name: activity.name, type: activity.type, url: activity.url } : { name: activity.name, type: activity.type }
       ]
     });
+  }
+}
+async function checkExpiringSubscriptions(ready) {
+  try {
+    const now = /* @__PURE__ */ new Date();
+    const threshold = new Date(now.getTime() + TWO_DAYS_MS);
+    const expiringSoon = await import_Premium.PremiumModel.find({
+      expiresAt: { $gt: now, $lte: threshold },
+      reminded: { $ne: true }
+    });
+    for (const sub of expiringSoon) {
+      const guild = ready.guilds.cache.get(sub.targetId);
+      if (!guild) continue;
+      const owner = await guild.fetchOwner().catch(() => null);
+      if (owner) {
+        await owner.send({
+          embeds: [
+            (0, import_discord2.embed)({
+              category: "info",
+              title: "\u23F3 Velox Premium Expiring Soon!",
+              description: [
+                `Hello **${owner.user.username}**, your **Velox Premium** subscription for **${guild.name}** will expire ${(0, import_format.discordTime)(sub.expiresAt, "R")}!`,
+                "",
+                "Renew now to keep **Audit Logs**, **Leveling**, **Anti-Raid**, and **AutoMod** active without interruption.",
+                "\u{1F449} Run **`/premium`** in your server or visit our [Support Server](https://discord.gg) to renew for **\u20B949/mo**!"
+              ].join("\n")
+            })
+          ]
+        }).catch(() => null);
+      }
+      sub.reminded = true;
+      await sub.save();
+    }
+  } catch {
   }
 }
 //# sourceMappingURL=ready.event.js.map
